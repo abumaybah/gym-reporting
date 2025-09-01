@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Weekly Gym Reports</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+        .content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 0 0 5px 5px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 12px;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Weekly Gym Management Reports</h1>
+        <p th:text="${reportDate}">Report Date</p>
+    </div>
+    <div class="content">
+        <p>Dear Administrator,</p>
+
+        <p>The weekly performance reports for your gym have been generated and are attached to this email.</p>
+
+        <p><strong>Attached Files:</strong></p>
+        <ul>
+            <li><strong>Excel Report</strong> - Comprehensive report with multiple sheets including coach performance and sales statistics</li>
+            <li><strong>CSV Report</strong> - Simplified data format for easy import into other systems</li>
+        </ul>
+
+        <p><strong>Report Contents:</strong></p>
+        <ul>
+            <li>Coach Performance Metrics</li>
+            <li>Workout Statistics by Type</li>
+            <li>Attendance Rates</li>
+            <li>Customer Feedback Analysis</li>
+            <li>Period Comparisons and Trends</li>
+        </ul>
+
+        <p>Please review the attached reports and reach out if you have any questions or need additional information.</p>
+
+        <p>Best regards,<br>
+            Gym Management System</p>
+    </div>
+    <div class="footer">
+        <p>This is an automated email. Please do not reply directly to this message.</p>
+        <p>© 2025 Gym Management System. All rights reserved.</p>
+    </div>
+</div>
+</body>
+</html>
