@@ -1,0 +1,18 @@
+apiVersion: v2
+name: gym-reporting-app
+description: Helm chart for Gym Reporting Service
+
+type: application
+
+# Chart version - increment when changing chart
+version: 0.1.0
+
+# Application version - your app version
+appVersion: "1.0.0"
+
+home: https://github.com/yourusername/gym-reporting-app
+sources:
+  - https://github.com/yourusername/gym-reporting-app
+maintainers:
+  - name: Team 5
+    email: team5@gym.com

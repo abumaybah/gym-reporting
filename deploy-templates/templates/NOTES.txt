@@ -1,0 +1,37 @@
+🎉 Gym Reporting Service has been successfully deployed!
+
+📊 Application Details:
+  - Release Name: {{ .Release.Name }}
+  - Namespace: {{ .Release.Namespace }}
+  - Chart Version: {{ .Chart.Version }}
+  - App Version: {{ .Chart.AppVersion }}
+
+🔗 Access URLs:
+{{- if .Values.ingress.enabled }}
+  External URL:
+  {{- range .Values.ingress.hosts }}
+    {{- if eq .host "edpDefault" }}
+    http://{{ include "gym-reporting-app.fullname" $ }}-{{ $.Release.Namespace }}.{{ $.Values.ingress.dnsWildcard }}
+    {{- else }}
+    http://{{ .host }}
+    {{- end }}
+  {{- end }}
+{{- else }}
+  Port-forward to access the service:
+    kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "gym-reporting-app.fullname" . }} 8081:{{ .Values.service.port }}
+    Then access: http://localhost:8081
+{{- end }}
+
+📝 API Documentation:
+  Swagger UI: http://<URL>/swagger-ui.html
+  Health Check: http://<URL>/actuator/health
+
+🔍 Useful Commands:
+  - Check pod status:
+    kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+
+  - View logs:
+    kubectl logs -n {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+
+  - Scale deployment:
+    kubectl scale deployment {{ include "gym-reporting-app.fullname" . }} -n {{ .Release.Namespace }} --replicas=3
